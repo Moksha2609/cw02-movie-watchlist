@@ -42,7 +42,7 @@ SECTIONS = [
     ("Q8  Feature brainstorm", [
         "First, I would add search and genre filters so users can find a film quickly as the catalog grows. A SearchBar could update the query and FilterChip widgets could select genres. I would derive the visible list from the current query and show a helpful empty state when nothing matches. This would reduce scrolling and make a larger catalog easier to explore.",
         "Second, I would let users rate watched films and keep a short personal note. A segmented control or a row of accessible rating buttons could capture the score, while a TextField could collect notes. I would store these entries in SQLite with the movie ID. The feature would help users remember their reactions and decide which films to recommend.",
-        "Third, I would add a discovery mode that suggests a film from the saved list when the user cannot choose. A dialog could present a randomly selected saved movie with buttons to open its details or draw again. I would handle an empty list with a prompt to save a film first. I would also avoid immediately repeating the last suggestion when several films are available. This gives the watchlist a useful decision-making role while keeping the user in control of the final choice."
+        "Third, I would add a discovery mode that suggests a film from the saved list when the user cannot choose. An AlertDialog could present a randomly selected saved movie with buttons to open its details or draw again. I would handle an empty list with a prompt to save a film first. I would also avoid immediately repeating the last suggestion when several films are available. This gives the watchlist a useful decision-making role while keeping the user in control of the final choice."
     ]),
 ]
 
