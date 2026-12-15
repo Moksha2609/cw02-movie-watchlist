@@ -8,7 +8,12 @@ List<Movie> createSampleMovies() => [
     posterPath: 'assets/images/inception.png',
     year: 2010,
     genre: 'Sci-fi thriller',
-    cast: ['Leonardo DiCaprio', 'Joseph Gordon-Levitt', 'Elliot Page', 'Tom Hardy'],
+    cast: [
+      'Leonardo DiCaprio',
+      'Joseph Gordon-Levitt',
+      'Elliot Page',
+      'Tom Hardy',
+    ],
     synopsis: 'A skilled thief who steals secrets through dreams is offered a chance to return home. His final job demands that he plant an idea in another person’s mind, and his own memories threaten to unravel the mission.',
   ),
   Movie(
@@ -17,7 +22,12 @@ List<Movie> createSampleMovies() => [
     posterPath: 'assets/images/matrix.png',
     year: 1999,
     genre: 'Sci-fi action',
-    cast: ['Keanu Reeves', 'Laurence Fishburne', 'Carrie-Anne Moss', 'Hugo Weaving'],
+    cast: [
+      'Keanu Reeves',
+      'Laurence Fishburne',
+      'Carrie-Anne Moss',
+      'Hugo Weaving',
+    ],
     synopsis: 'A programmer discovers that his everyday world is a simulation. Guided by a group of rebels, he must decide how far he is willing to go to uncover the truth and challenge the system controlling humanity.',
   ),
   Movie(
@@ -26,7 +36,12 @@ List<Movie> createSampleMovies() => [
     posterPath: 'assets/images/interstellar.png',
     year: 2014,
     genre: 'Space adventure',
-    cast: ['Matthew McConaughey', 'Anne Hathaway', 'Jessica Chastain', 'Michael Caine'],
+    cast: [
+      'Matthew McConaughey',
+      'Anne Hathaway',
+      'Jessica Chastain',
+      'Michael Caine',
+    ],
     synopsis: 'As Earth becomes increasingly difficult to inhabit, a former pilot joins a voyage through a wormhole. The crew searches for a new home for humanity while the passage of time separates them from the people they love.',
   ),
   Movie(
