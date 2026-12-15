@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 
-import '../models/movie.dart';
+import '../state/watchlist_controller.dart';
 import 'details_screen.dart';
+import 'watchlist_screen.dart';
 
 class HomeScreen extends StatelessWidget {
-  final List<Movie> movies;
+  final WatchlistController watchlist;
 
-  const HomeScreen({super.key, required this.movies});
+  const HomeScreen({super.key, required this.watchlist});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final movies = watchlist.movies;
     return Scaffold(
       appBar: AppBar(
         title: const Text(
@@ -21,6 +23,19 @@ class HomeScreen extends StatelessWidget {
             letterSpacing: 2.4,
           ),
         ),
+        actions: [
+          TextButton.icon(
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => WatchlistScreen(watchlist: watchlist),
+              ),
+            ),
+            icon: const Icon(Icons.bookmarks_outlined),
+            label: const Text('View Watchlist'),
+          ),
+          const SizedBox(width: 8),
+        ],
       ),
       body: SafeArea(
         child: ListView.builder(
@@ -57,7 +72,8 @@ class HomeScreen extends StatelessWidget {
                   onTap: () => Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (_) => DetailsScreen(movie: movie),
+                      builder: (_) =>
+                          DetailsScreen(movie: movie, watchlist: watchlist),
                     ),
                   ),
                   child: Padding(

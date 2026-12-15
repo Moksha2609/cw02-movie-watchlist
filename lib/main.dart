@@ -2,11 +2,25 @@ import 'package:flutter/material.dart';
 
 import 'data/movies_data.dart';
 import 'screens/home_screen.dart';
+import 'state/watchlist_controller.dart';
 
 void main() => runApp(const MovieApp());
 
-class MovieApp extends StatelessWidget {
+class MovieApp extends StatefulWidget {
   const MovieApp({super.key});
+
+  @override
+  State<MovieApp> createState() => _MovieAppState();
+}
+
+class _MovieAppState extends State<MovieApp> {
+  final watchlist = WatchlistController(createSampleMovies());
+
+  @override
+  void dispose() {
+    watchlist.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +65,7 @@ class MovieApp extends StatelessWidget {
           bodyLarge: TextStyle(height: 1.5),
         ),
       ),
-      home: HomeScreen(movies: createSampleMovies()),
+      home: HomeScreen(watchlist: watchlist),
     );
   }
 }
