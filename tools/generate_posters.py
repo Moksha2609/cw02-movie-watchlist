@@ -117,6 +117,24 @@ def spirited():
     finish(im, d, "spirited_away", "SPIRITED AWAY", (255, 193, 104), 5)
 
 
+def launcher_icons():
+    """Render a film-frame launcher icon at Android's density sizes."""
+    root = Path(__file__).resolve().parents[1] / "android/app/src/main/res"
+    im = Image.new("RGBA", (512, 512), (16, 24, 39, 255))
+    d = ImageDraw.Draw(im)
+    mint = (119, 217, 194, 255)
+    d.rounded_rectangle((96, 112, 416, 400), radius=30, outline=mint, width=18)
+    for y in (150, 216, 282, 348):
+        d.rounded_rectangle((112, y, 139, y+25), radius=5, fill=mint)
+        d.rounded_rectangle((373, y, 400, y+25), radius=5, fill=mint)
+    d.polygon([(211, 183), (211, 329), (325, 256)], fill=mint)
+    for density, size in (("mdpi", 48), ("hdpi", 72), ("xhdpi", 96),
+                          ("xxhdpi", 144), ("xxxhdpi", 192)):
+        target = root / f"mipmap-{density}" / "ic_launcher.png"
+        im.resize((size, size), Image.Resampling.LANCZOS).save(target)
+
+
 if __name__ == "__main__":
     for make in (inception, matrix, interstellar, arrival, spirited):
         make()
+    launcher_icons()
